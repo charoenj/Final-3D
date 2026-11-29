@@ -44,18 +44,9 @@ public class Player : MonoBehaviour
         float horizontal = Input.GetAxis("Horizontal");
         
         // left right 
-        // transform.Translate(
-        //     ((vertical * Vector3.forward) + (horizontal * Vector3.right))
-        //     * _moveSpeed * Time.deltaTime
-        // );
-        Vector3 movement =
-    (transform.forward * vertical) +
-    (transform.right * horizontal);
-        _playerRigidbody.MovePosition(
-    _playerRigidbody.position +
-    movement.normalized * _moveSpeed * Time.deltaTime);
-
-        
+        Vector3 movement = (transform.forward * vertical) + (transform.right * horizontal);
+        _playerRigidbody.MovePosition(_playerRigidbody.position + movement.normalized * _moveSpeed * Time.deltaTime);
+    
         if (Input.GetKeyDown(KeyCode.Space) && _isGrounded) {
             // jump
             _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
