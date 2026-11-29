@@ -60,6 +60,9 @@ public class Player : MonoBehaviour
             (vertical * transform.right))
             * _torqueForce
         );
+
+        _animator.SetBool("IsGrounded", _isGrounded);
+        _animator.SetFloat("Speed", movement.magnitude);
     }
 
     // ------------------------------------------------------------------------
@@ -67,8 +70,12 @@ public class Player : MonoBehaviour
     // The player should only be able to jump after making contact with the ground.
 
     private void OnCollisionEnter(Collision collision) {
+        // Debug.Log("COLLISION WITH: " + collision.gameObject.name);
+        // this wasnt working so i was debugging lol
+
         if (collision.gameObject.CompareTag("Ground")) {
             _isGrounded = true;
+            // Debug.Log("GROUNDED!");
         }
     }
 

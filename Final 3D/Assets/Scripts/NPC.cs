@@ -28,12 +28,12 @@ public class NPC : MonoBehaviour
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
 
-            if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance) {
                 _navAgent.SetDestination(GetPositionAwayFromPlayer());
-            }
+            
         }
 
         _animator.SetBool("running", _navAgent.velocity.magnitude > 0.0f);
+
     }
 
     // ------------------------------------------------------------------------
