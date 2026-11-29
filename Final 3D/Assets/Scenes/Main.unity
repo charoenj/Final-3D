@@ -201,7 +201,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 14032023}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1352978569}
+        m_TargetAssemblyTypeName: GameController, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &14032023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,6 +858,9 @@ MonoBehaviour:
   _maxTimeSeconds: 30
   _startGameUI: {fileID: 14032020}
   _gameOverUI: {fileID: 291995881}
+  _timerText: {fileID: 0}
+  _pointsText: {fileID: 0}
+  _finalScoreText: {fileID: 0}
 --- !u!1 &795678959
 GameObject:
   m_ObjectHideFlags: 0
@@ -1551,6 +1566,57 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 46.3, y: 0, z: 53.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1352978568
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1352978570}
+  - component: {fileID: 1352978569}
+  m_Layer: 0
+  m_Name: GameController
+  m_TagString: GameController
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1352978569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352978568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a100da721e2fd4292aed341e5b6a257f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
+  _player: {fileID: 7777780150010006646}
+  _maxTimeSeconds: 120
+  _startGameUI: {fileID: 14032020}
+  _gameOverUI: {fileID: 291995881}
+  _timerText: {fileID: 0}
+  _pointsText: {fileID: 0}
+  _finalScoreText: {fileID: 0}
+--- !u!4 &1352978570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352978568}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 96.85052, y: 0.00001, z: 115.88586}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3182,6 +3248,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7777780150010006645}
   - component: {fileID: 7777780150010006646}
+  - component: {fileID: 7777780150010006647}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3270,11 +3337,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _torqueForce: 2
   _ballRigidbody: {fileID: 1407490311}
-  _playerRigidbody: {fileID: 0}
+  _playerRigidbody: {fileID: 7777780150010006647}
   _animator: {fileID: 0}
   _moveSpeed: 6
   _jump: 5
   _mouseSensitivity: 5
+--- !u!54 &7777780150010006647
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6970421558965573327}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!4 &8441510213488159696
 Transform:
   m_ObjectHideFlags: 0
@@ -3331,3 +3425,4 @@ SceneRoots:
   - {fileID: 463518605}
   - {fileID: 883266423}
   - {fileID: 1181326782}
+  - {fileID: 1352978570}
