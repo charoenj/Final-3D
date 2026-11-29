@@ -14,6 +14,9 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text _timerText;
     [SerializeField] private TMP_Text _pointsText;  
     [SerializeField] private TMP_Text _finalScoreText;
+    [SerializeField] private TMP_Text _finalCommonText;
+    [SerializeField] private TMP_Text _finalUncommonText;
+    [SerializeField] private TMP_Text _finalRareText;
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -75,7 +78,13 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
 
         // Update the final score text in the game over UI.
-        _finalScoreText.text = _pointsText.text;
+        
+        _finalCommonText.text = "common: " + _commonPoints;
+        _finalUncommonText.text = "uncommon: " + _uncommonPoints;
+        _finalRareText.text = "rare: " + _rarePoints;
+
+        int finalScore = _commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3);
+        _finalScoreText.text = "Final Score: " + finalScore;
     }
 
     // ------------------------------------------------------------------------
