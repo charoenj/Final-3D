@@ -51,6 +51,7 @@ public class Player : MonoBehaviour
             // jump
             _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
             _isGrounded = false;
+            _animator.SetTrigger("Jump");
         }
 
         // This rotates the ball as you move.

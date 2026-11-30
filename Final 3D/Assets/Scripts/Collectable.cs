@@ -74,6 +74,11 @@ public class Collectable : MonoBehaviour
         // Add a force to the rigidbody to make it fly upwards.
 
         _rigidbody.AddForce(Vector3.up * 5f, ForceMode.Impulse);
+        NPC npc = GetComponent<NPC>();
+
+        if (npc != null) {
+            npc.enabled = true;
+        }
 
         // Tell the UI that we removed this item.
 

@@ -2346,7 +2346,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5661878211516207699, guid: 5584910e6aee94f1689d5347610248d5, type: 3}
       propertyPath: _interactDistance
-      value: 30
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 9135876552311705365, guid: 5584910e6aee94f1689d5347610248d5, type: 3}
+      propertyPath: m_Constraints
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9135876552311705365, guid: 5584910e6aee94f1689d5347610248d5, type: 3}
       propertyPath: m_IsKinematic
@@ -3000,7 +3004,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 10
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &1407490315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4784,7 +4788,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!136 &7777780150010006648
 CapsuleCollider:
