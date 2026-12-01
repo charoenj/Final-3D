@@ -98,20 +98,20 @@ public class GameController : MonoBehaviour
 
     // ------------------------------------------------------------------------
     // Add a paramter to this method to represent the item's rarity.
-    public void CollectItem (string rarity)
+    public void CollectItem (Rarity rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
         switch (rarity) {
-            case "Common":
+            case Rarity.Common:
             _commonPoints++;
             break;
 
-            case "Uncommon":
+            case Rarity.Uncommon:
             _uncommonPoints++;
             break;
 
-            case "Rare":
+            case Rarity.Rare:
             _rarePoints++;
             break;
         }
@@ -120,21 +120,21 @@ public class GameController : MonoBehaviour
     }
 
     // ------------------------------------------------------------------------
-    public void RemoveItem (string rarity)
+    public void RemoveItem (Rarity rarity)
     {
         // Using a SWITCH STATEMENT,
         // based on the item's rarity, update the appropriate points variable.
 
         switch(rarity) {
-            case "Common":
+            case Rarity.Common:
             _commonPoints--;
             break;
 
-            case "Uncommon":
+            case Rarity.Uncommon:
             _uncommonPoints--;
             break;
 
-            case "Rare":
+            case Rarity.Rare:
             _rarePoints--;
             break;
         }

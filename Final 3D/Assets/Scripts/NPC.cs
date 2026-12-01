@@ -8,9 +8,11 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] private AudioClip _explosionSound;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
+    private bool _hasExploded;
 
     // ------------------------------------------------------------------------
     // You don't need to code anything in this method :)
@@ -22,13 +24,15 @@ public class NPC : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
+
         if (Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
-
+                Vector3 destination = GetPositionAwayFromPlayer();
                 _navAgent.SetDestination(GetPositionAwayFromPlayer());
+                Debug.Log($"Gecko pos: {transform.position}  destination: {destination}", this);
             
         }
 
@@ -42,6 +46,7 @@ public class NPC : MonoBehaviour
     {
         Vector3 awayFromPlayer = transform.position +
             (transform.position - _playerTransform.position).normalized * _runDistance;
+    
         NavMeshHit hit;
         if (NavMesh.SamplePosition(awayFromPlayer, out hit, 1.0f, NavMesh.AllAreas))
         {
@@ -67,9 +72,14 @@ public class NPC : MonoBehaviour
     //      it should explode.
 
     private void OnCollisionEnter(Collision collision) {
-        if (_wasCaptured)
-        {
+
+        if (collision.gameObject.GetComponentInParent<Katamari>() != null) return;
+        if (collision.gameObject.CompareTag("Player")) return;
+        Debug.Log($"{name} hit {collision.gameObject.name}, captured={_wasCaptured}, exploded={_hasExploded}");
+        if (_wasCaptured && !_hasExploded) {
+            _hasExploded = true; 
             Instantiate(_explosionVFX, transform.position, Quaternion.identity);
+            AudioSource.PlayClipAtPoint(_explosionSound, transform.position);
             Destroy(gameObject);
         }
     }

@@ -48,7 +48,7 @@ public class Collectable : MonoBehaviour
 
         // Tell the GameController that we collected this item.
 
-        _gameController.CollectItem(_rarity.ToString());
+        _gameController.CollectItem(_rarity);
     }
 
     // ------------------------------------------------------------------------
@@ -82,7 +82,7 @@ public class Collectable : MonoBehaviour
 
         // Tell the UI that we removed this item.
 
-        _gameController.RemoveItem(_rarity.ToString());
+        _gameController.RemoveItem(_rarity);
         
     }
 }
