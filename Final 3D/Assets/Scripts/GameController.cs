@@ -74,6 +74,7 @@ public class GameController : MonoBehaviour
     // ------------------------------------------------------------------------
     private void EndGame()
     {
+        Debug.Log($"EndGame: common={_commonPoints}, uncommon={_uncommonPoints}, rare={_rarePoints}");
         SetGameEnabled(false);
         _gameOverUI.SetActive(true);
 

@@ -19,6 +19,7 @@ public class NPC : MonoBehaviour
     private void Start()
     {
         _playerTransform = GameObject.FindWithTag("Player").transform;
+        _wasCaptured = false;
     }
 
     // ------------------------------------------------------------------------
@@ -30,9 +31,7 @@ public class NPC : MonoBehaviour
             // Use the GetPositionAwayFromPlayer() method to set this object's
             //      NavMeshAgent destination.
             // If used properly, this will make the NPC run away from the player.
-                Vector3 destination = GetPositionAwayFromPlayer();
                 _navAgent.SetDestination(GetPositionAwayFromPlayer());
-                Debug.Log($"Gecko pos: {transform.position}  destination: {destination}", this);
             
         }
 
@@ -75,7 +74,6 @@ public class NPC : MonoBehaviour
 
         if (collision.gameObject.GetComponentInParent<Katamari>() != null) return;
         if (collision.gameObject.CompareTag("Player")) return;
-        Debug.Log($"{name} hit {collision.gameObject.name}, captured={_wasCaptured}, exploded={_hasExploded}");
         if (_wasCaptured && !_hasExploded) {
             _hasExploded = true; 
             Instantiate(_explosionVFX, transform.position, Quaternion.identity);
