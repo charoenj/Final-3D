@@ -32,9 +32,9 @@ other than that it seems pretty solid and i didn't see anything else :)
 #### Report 1
 https://acrodream1.itch.io/final-milestone-2
 hi, I've playtested your game! i like the little preview you have in your embed lol its so cute! some notes:
-i like the usage of the little hamster npc
-you might want to freeze the rotation of the npcs on x/z or something similar, when they run away they tend to spin in circles while moving in an outward direction
-when i ran into a hill towards the outer edges of the map my katamari disappeared :chiikawa_sigh: i think the map ate it </3
+- i like the usage of the little hamster npc
+- you might want to freeze the rotation of the npcs on x/z or something similar, when they run away they tend to spin in circles while moving in an outward direction
+- when i ran into a hill towards the outer edges of the map my katamari disappeared :chiikawa_sigh: i think the map ate it </3
 
 otherwise it looks good and meets all of the milestone 2 requirements as far as im aware!
 
